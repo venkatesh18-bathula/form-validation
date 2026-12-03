@@ -1,127 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <style>
-        body{
-            background: linear-gradient(130deg, #153677, #4e085f);
-        }
-        #form{
-            width:300px;
-            margin:0 auto;
-            border: 1px solid black;
-            padding:30px;
-            padding-right: 50px;
-            border-radius: 10px;
-            box-shadow:  5px 5px 15px rgba(42, 42, 42, 0.9);
-            background-color: white;
-
-        }
-        .form-control{
-            margin-bottom:10px;
-        }
-        .form-control label{
-            display: block;
-        }
-        .form-control input{
-            width:100%;
-            padding:10px;
-            border:1px solid #ddd;
-            border-radius: 5px;
-        }
-        .form-control select{
-            width:100%;
-            padding:10px;
-            border:1px solid #ddd;
-            border-radius: 5px;
-        }
-        button{
-            width:100%;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border:none;
-            border-radius: 10px;
-            background-color: #152cb0;
-            color: white;
-            cursor: pointer;
-        }
-        .errormssg{
-          color:red;
-          margin-top: 0px;
-        }
-        span{
-            color:red;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A registration form with client-side regex validation, built with HTML, CSS and JavaScript.">
+  <title>Registration Form | Form Validation</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="formValidation.js" defer></script>
 </head>
-
 <body>
-    <div id="form">
-        <div class="form-control">
-            <label for="name">Name : <span>*</span></label>
-            <input type="text" id="name" name="name">
-            <p class="errormssg" id="nameError"></p>
-        </div>
-        <div class="form-control">
-            <label for="email">Email :<span>*</span></label>
-            <input type="email" id="email" name="email">
-            <p class="errormssg" id="emailError"></p>
-        </div>
-        <div class="form-control">
-            <label for="password">Password : <span>*</span></label>
-            <input type="text" id="password" name="password">
-            <p class="errormssg" id="passwordError"></p>
+  <main>
+    <form id="registrationForm" class="card" novalidate>
+      <h1>Registration</h1>
+      <p class="hint">All fields are required.</p>
 
-        </div>
-        <div class="form-control">
-            <label for="dob">Date Of Birth <span>*</span></label>
-            <input type="date" id="dob" name="dob">
-            <p class="errormssg" id="dobError"></p>
+      <div class="form-control">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="nameError">
+        <p class="field-error" id="nameError"></p>
+      </div>
 
-        </div>
-        <div class="form-control">
-            <label for="gender">Gender <span>*</span></label>
-            <select id="gender" name="gender">
-                <option value="">Selection..</option>
-                <option value="male">Male</option>
-                <option value="female">Female</option>
-                <option value="other">Other</option>
-            </select>
-            <p class="errormssg" id="genderError"></p>
+      <div class="form-control">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="emailError">
+        <p class="field-error" id="emailError"></p>
+      </div>
 
-        </div>
-        <div class="form-control">
-            <label for="address">Address : <span>*</span></label>
-            <input type="text" id="address" name="address">
-            <p class="errormssg" id="addressError"></p>
+      <div class="form-control">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="new-password" required
+               aria-describedby="passwordHint passwordError">
+        <p class="hint" id="passwordHint">At least 8 characters with a letter, a number and one of @ $ ! % * # ? &amp;</p>
+        <p class="field-error" id="passwordError"></p>
+      </div>
 
-        </div>
-        <div class="form-control">
-            <label for="phoneN0">Phone Number : <span>*</span></label>
-            <input type="phone" id="phoneNo" name="phoneN0">
-            <p class="errormssg" id="phoneNoError"></p>
+      <div class="form-control">
+        <label for="dob">Date of birth</label>
+        <input type="date" id="dob" name="dob" autocomplete="bday" required aria-describedby="dobError">
+        <p class="field-error" id="dobError"></p>
+      </div>
 
-        </div>
-        <div class="form-control">
-            <label for="country">Country  <span>*</span></label>
-            <select id="country" name="country">
-                <option value="">selection..</option>
-                <option value="india">India</option>
-                <option value="russia">Russia</option>
-                <option value="iran">Iran</option>
-                <option value="other">Other</option>
-            </select>
-            <p class="errormssg" id="countryError"></p>
+      <div class="form-control">
+        <label for="gender">Gender</label>
+        <select id="gender" name="gender" required aria-describedby="genderError">
+          <option value="">Select…</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+          <option value="other">Other</option>
+        </select>
+        <p class="field-error" id="genderError"></p>
+      </div>
 
-        </div>
-        <div class="form-control">
-            <button type="button" onclick="registerUser()">Register</button>
-        </div>
-    </div>
-<script src="formValidation.js"></script>
+      <div class="form-control">
+        <label for="address">Address</label>
+        <input type="text" id="address" name="address" autocomplete="address-line1" required
+               aria-describedby="addressError">
+        <p class="field-error" id="addressError"></p>
+      </div>
+
+      <div class="form-control">
+        <label for="phoneNo">Phone number</label>
+        <input type="tel" id="phoneNo" name="phoneNo" autocomplete="tel" required
+               aria-describedby="phoneNoHint phoneNoError">
+        <p class="hint" id="phoneNoHint">7–15 digits, optionally starting with + (spaces and dashes allowed).</p>
+        <p class="field-error" id="phoneNoError"></p>
+      </div>
+
+      <div class="form-control">
+        <label for="country">Country</label>
+        <select id="country" name="country" autocomplete="country-name" required aria-describedby="countryError">
+          <option value="">Select…</option>
+          <option value="india">India</option>
+          <option value="russia">Russia</option>
+          <option value="iran">Iran</option>
+          <option value="other">Other</option>
+        </select>
+        <p class="field-error" id="countryError"></p>
+      </div>
+
+      <button type="submit" class="btn">Register</button>
+      <p class="status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+  </main>
 </body>
-
 </html>

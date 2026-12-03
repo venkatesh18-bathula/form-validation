@@ -1,0 +1,132 @@
+:root {
+  --color-surface: #ffffff;
+  --color-text: #1f2933;
+  --color-muted: #52606d;
+  --color-border: #9aa5b1;
+  --color-primary: #152cb0;
+  --color-primary-hover: #0f2090;
+  --color-danger: #b42318;
+  --color-success: #1e7b34;
+  --color-focus: #b45309;
+  --radius: 10px;
+  --space: 1rem;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(130deg, #153677, #4e085f);
+}
+
+main {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: calc(var(--space) * 2) var(--space);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.card {
+  width: 100%;
+  max-width: 28rem;
+  padding: calc(var(--space) * 2);
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+  text-align: center;
+}
+
+.form-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: var(--space);
+}
+
+label {
+  font-weight: 600;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  color: inherit;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+
+[aria-invalid='true'] {
+  border-color: var(--color-danger);
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.card > .hint {
+  margin-bottom: var(--space);
+  text-align: center;
+}
+
+.field-error {
+  margin: 0;
+  min-height: 1.25em;
+  font-size: 0.9rem;
+  color: var(--color-danger);
+}
+
+.btn {
+  width: 100%;
+  padding: 0.75rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-primary);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--color-primary-hover);
+}
+
+.status {
+  margin: var(--space) 0 0;
+  font-weight: 600;
+  text-align: center;
+}
+
+.status:empty {
+  margin: 0;
+}
+
+.status--success {
+  color: var(--color-success);
+}
+
+.status--error {
+  color: var(--color-danger);
+}

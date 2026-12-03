@@ -1,122 +1,101 @@
-function registerUser(){
-   var name= document.getElementById('name');
-   var email= document.getElementById('email');
-   var password= document.getElementById('password');
-   var dob= document.getElementById('dob');
-   var gender= document.getElementById('gender');
-   var address=document.getElementById('address');
-   var phoneNo= document.getElementById('phoneNo');
-   var country= document.getElementById('country');
+'use strict';
 
-var isFormValid=validateName(name) &&  validateEmail(email) && validatePassword(password) && validateDob(dob) && validateGender(gender) && validateAddress(address) && validatePhoneNo(phoneNo) && validateCountry(country);
+const form = document.getElementById('registrationForm');
+const formStatus = document.getElementById('formStatus');
 
-   function validateName(name){
-    if(name.value.length===0){
-        document.getElementById('nameError').style.display='block';
-        document.getElementById('nameError').innerHTML="Name is Requied";
-        return false;
-    }
-    else{
-        document.getElementById('nameError').style.display='none';
+const NAME_REGEX = /^[\p{L}][\p{L} .'-]*$/u;
+const EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,}$/;
+// At least 8 characters with one letter, one digit and one special character.
+const PASSWORD_REGEX = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/;
+// Optional leading +, then 7-15 digits; spaces and dashes are allowed between digits.
+const PHONE_REGEX = /^\+?\d(?:[ -]?\d){6,14}$/;
 
-        return true;
-    }
-   }
+const required = (label) => (value) => (value.trim() === '' ? `${label} is required.` : '');
 
-   function validateEmail(email){
-    var emailRegEx=/^[a-zA-Z0-9.!#$%&'+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/
-    if(email.value.length===0){
-        document.getElementById('emailError').style.display='block';
-        document.getElementById('emailError').innerHTML="email  is mandatory";
-        return false;
-    }
-    else if(!emailRegEx.test(email.value)){
-        document.getElementById('emailError').style.display='block';
-        document.getElementById('emailError').innerHTML=" incorrect email format ";
-        return false;
-    }
-    else{
-        document.getElementById('emailError').style.display='none';
-
-        return true;
-    }
-   }
-   function validatePassword(password){
-    var passwordRegEx=/^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/;
-                      
-    if(password.value.length===0){
-        document.getElementById('passwordError').style.display='block';
-        document.getElementById('passwordError').innerHTML="password required";
-        return false;
-    }
-    else if(!passwordRegEx.test(password.value)){
-        document.getElementById('passwordError').style.display='block';
-        document.getElementById('passwordError').innerHTML=" incorrect password format ";
-        return false;
-    }
-
-    else{
-        document.getElementById('passwordError').style.display='none';
-
-        return true;
-    }
-   }
-   function validateDob(dob){
-    if(dob.value.length===0){
-        document.getElementById('dobError').style.display='block';
-        document.getElementById('dobError').innerHTML="dateError";
-    }
-    else{
-        document.getElementById('dobError').style.display='none';
-
-        return true;
-    }
-   }
-   function validateGender(gender){
-    if(gender.value.length===0){
-        document.getElementById('genderError').style.display='block';
-        document.getElementById('genderError').innerHTML="genderError";
-    }
-    else{
-        document.getElementById('genderError').style.display='none';
-
-        return true;
-    }
-   }
-   function validateAddress(address){
-    if(address.value.length===0){
-        document.getElementById('addressError').style.display='block';
-        document.getElementById('addressError').innerHTML="addressError";
-        return false;
-    }
-    else{
-        document.getElementById('addressError').style.display='none';
-
-        return true;
-    }
-   }
-   function validatePhoneNo(phoneNo){
-    if(phoneNo.value.length===0){
-        document.getElementById('phoneNoError').style.display='block';
-        document.getElementById('phoneNoError').innerHTML="phoneNoError";
-        return false;
-    }
-    else{
-        document.getElementById('phoneNoError').style.display='none';
-
-        return true;
-    }
-   }
-   function validateCountry(country){
-    if(country.value.length===0){
-        document.getElementById('countryError').style.display='block';
-        document.getElementById('countryError').innerHTML="countryError";
-    }
-    else{
-        document.getElementById('countryError').style.display='none';
-
-        return true;
-    }
-   }
-
+/** Returns today's date as YYYY-MM-DD in the user's local time zone. */
+function todayIso() {
+  const now = new Date();
+  now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+  return now.toISOString().slice(0, 10);
 }
+
+/* Each validator returns an error message, or '' when the value is valid. */
+const validators = {
+  name(value) {
+    if (value.trim() === '') return 'Name is required.';
+    if (!NAME_REGEX.test(value.trim())) return 'Name can contain only letters, spaces, dots, apostrophes and hyphens.';
+    return '';
+  },
+  email(value) {
+    if (value.trim() === '') return 'Email is required.';
+    if (!EMAIL_REGEX.test(value.trim())) return 'Please enter a valid email address, e.g. name@example.com.';
+    return '';
+  },
+  password(value) {
+    if (value === '') return 'Password is required.';
+    if (!PASSWORD_REGEX.test(value)) {
+      return 'Password must be at least 8 characters with a letter, a number and one of @ $ ! % * # ? &';
+    }
+    return '';
+  },
+  dob(value) {
+    if (value === '') return 'Date of birth is required.';
+    if (value > todayIso()) return 'Date of birth cannot be in the future.';
+    return '';
+  },
+  gender: required('Gender'),
+  address: required('Address'),
+  phoneNo(value) {
+    if (value.trim() === '') return 'Phone number is required.';
+    if (!PHONE_REGEX.test(value.trim())) return 'Please enter 7–15 digits, optionally starting with +.';
+    return '';
+  },
+  country: required('Country'),
+};
+
+/** Validates one field, updates its error message and returns true when valid. */
+function validateField(input) {
+  const message = validators[input.id](input.value);
+  document.getElementById(`${input.id}Error`).textContent = message;
+  if (message) {
+    input.setAttribute('aria-invalid', 'true');
+  } else {
+    input.removeAttribute('aria-invalid');
+  }
+  return message === '';
+}
+
+function getFields() {
+  return Object.keys(validators).map((id) => document.getElementById(id));
+}
+
+function showStatus(message, type) {
+  formStatus.textContent = message;
+  formStatus.className = `status status--${type}`;
+}
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const fields = getFields();
+  // Validate every field (not just until the first error) so all problems show at once.
+  const invalid = fields.filter((input) => !validateField(input));
+
+  if (invalid.length > 0) {
+    showStatus(`Please fix ${invalid.length} field${invalid.length > 1 ? 's' : ''} highlighted above.`, 'error');
+    invalid[0].focus();
+    return;
+  }
+
+  showStatus('Registration successful! (This demo does not send or store your data.)', 'success');
+  form.reset();
+});
+
+// After a field has shown an error, re-check it as the user corrects it.
+for (const input of getFields()) {
+  const eventName = input.tagName === 'SELECT' ? 'change' : 'input';
+  input.addEventListener(eventName, () => {
+    if (input.getAttribute('aria-invalid') === 'true') validateField(input);
+  });
+}
+
+document.getElementById('dob').max = todayIso();
